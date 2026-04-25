@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualization with Chart.js - W3.5 Activity 7</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Data Visualization Dashboard</h1>
+            <p>Transforming API data into beautiful charts with Chart.js</p>
+        </header>
+
+        <div class="controls">
+            <button id="loadWeatherData" class="btn btn-primary">Load Weather Data</button>
+            <button id="loadStockData" class="btn btn-secondary">Load Stock Data</button>
+            <button id="loadUserData" class="btn btn-accent">Load User Analytics</button>
+            <button id="clearCharts" class="btn btn-danger">Clear All Charts</button>
+            <button id="resetColors" class="btn" style="background: #9e9e9e; color: white;">Reset Colors</button>
+        </div>
+
+        <div class="status" id="status">
+            <span class="status-indicator">Ready</span>
+        </div>
+
+        <div class="charts-grid">
+            <!-- Line Chart for Weather Data -->
+            <div class="chart-container">
+                <h3>🌡️ Weather Trends</h3>
+                <canvas id="weatherChart"></canvas>
+                <div class="chart-info">
+                    <small>Temperature data over the past week</small>
+                    <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <label>Color: <input type="color" id="weatherColorPicker" value="#4CAF50"></label>
+                        <div>
+                            <button id="toggleRealTime" class="btn btn-primary" style="padding: 2px 5px; font-size: 11px;">Start Real-Time</button>
+                            <button id="downloadWeather" class="btn" style="padding: 2px 5px; font-size: 11px; background: #e0e0e0;" title="Download Chart">⬇️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bar Chart for Stock Data -->
+            <div class="chart-container">
+                <h3>📈 Stock Performance</h3>
+                <canvas id="stockChart"></canvas>
+                <div class="chart-info">
+                    <small>Stock prices comparison</small>
+                    <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <label>Base Color: <input type="color" id="stockColorPicker" value="#36A2EB"></label>
+                        <div>
+                            <button id="sortAZ" class="btn btn-secondary" style="padding: 2px 5px; font-size: 11px;">A-Z</button>
+                            <button id="sortZA" class="btn btn-secondary" style="padding: 2px 5px; font-size: 11px;">Z-A</button>
+                            <button id="sortPrice" class="btn btn-secondary" style="padding: 2px 5px; font-size: 11px;">Price</button>
+                            <button id="downloadStock" class="btn" style="padding: 2px 5px; font-size: 11px; background: #e0e0e0;" title="Download Chart">⬇️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doughnut Chart for User Analytics -->
+            <div class="chart-container">
+                <h3>👥 User Analytics</h3>
+                <canvas id="userChart"></canvas>
+                <div class="chart-info">
+                    <small>User activity breakdown</small>
+                    <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <label>Base Color: <input type="color" id="userColorPicker" value="#FF6384"></label>
+                        <div>
+                            <button id="filterAll" class="btn btn-accent" style="padding: 2px 5px; font-size: 11px;">All</button>
+                            <button id="filter15" class="btn btn-accent" style="padding: 2px 5px; font-size: 11px;">>15%</button>
+                            <button id="downloadUser" class="btn" style="padding: 2px 5px; font-size: 11px; background: #e0e0e0;" title="Download Chart">⬇️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Radar Chart for Performance Metrics -->
+            <div class="chart-container">
+                <h3>⚡ Performance Metrics</h3>
+                <canvas id="performanceChart"></canvas>
+                <div class="chart-info">
+                    <small>System performance indicators</small>
+                    <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <label>Color: <input type="color" id="performanceColorPicker" value="#ff6384"></label>
+                        <button id="downloadPerformance" class="btn" style="padding: 2px 5px; font-size: 11px; background: #e0e0e0;" title="Download Chart">⬇️</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-preview">
+            <h3>📋 Raw Data Preview</h3>
+            <pre id="dataPreview">Click a button above to load and visualize data...</pre>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
